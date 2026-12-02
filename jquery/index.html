@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #kwadrat {
+        width: 100px;
+        height: 100px;
+        background-color: red;
+      }
+      #kwadrat2 {
+        width: 100px;
+        height: 100px;
+        background-color: blue;
+      }
+    </style>
+  </head>
+  <body>
+    <p>twoja stara</p>
+
+    <span>twoja stara 2</span>
+
+    <span id="lorem">lorem ipsum dolor sit amet</span>
+    <span id="lorem4">jakis tekst.......</span>
+    <button>przycisk</button>
+    <button id="b1">ukryj tekst</button>
+    <button id="b2">pokaz tekst</button>
+    <button id="b3">przełącz tekst</button>
+    <div id="kwadrat"></div>
+    <br />
+    <div id="kwadrat2"></div>
+    <button id="slidebtn">przełącz kwadrat2</button>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+      function kolor() {
+        $("p").css({
+          color: "blue",
+          fontSize: "24",
+          backgroundColor: "yellow",
+          fontWeight: "bold",
+        });
+      }
+      function zmienKolor() {
+        $("span").css({
+          color: "violet",
+          "font-size": "30px",
+        });
+      }
+      function ukryjElem() {
+        $("span").fadeOut(1000);
+      }
+      $("p").mouseenter(kolor);
+      $("button").click(zmienKolor);
+      $("span").click(ukryjElem);
+      $("#b1").click(function () {
+        $("#lorem").hide();
+      });
+      $("#b2").click(function () {
+        $("#lorem").show();
+      });
+      $("#b3").click(function () {
+        $("#lorem").fadeToggle();
+      });
+      $("#b4").click(function () {
+        $("#lorem4").fadeOut();
+      });
+      function schowaj() {
+        $("#lorem4").fadeOut();
+      }
+
+      for (let i = 0; i < 10; i++) {
+        $("#kwadrat").slideUp(1000);
+        $("#kwadrat").slideDown(1000);
+      }
+      function roleta() {
+        $("#kwadrat2").slideToggle();
+      }
+      $("#slidebtn").click(roleta);
+      $(document).ready(schowaj);
+    </script>
+  </body>
+</html>
